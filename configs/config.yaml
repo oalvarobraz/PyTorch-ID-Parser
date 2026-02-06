@@ -1,0 +1,12 @@
+model:
+  num_classes: 12
+
+train:
+  batch_size: 4
+  learning_rate: 0.005
+  epochs: 15
+  num_workers: 2
+
+data:
+  train_path: "data/processed/train"
+  val_path: "data/processed/val"
