@@ -7,6 +7,19 @@ from torchvision import transforms
 
 
 class DatasetID(Dataset):
+    CLASS_MAPPING = {
+        "NOME": 1,
+        "CPF": 2,
+        "NASC": 3,
+        "RG": 4,
+        "HABILITACAO": 5,
+        "DATA_EMISSAO": 6,
+        "VALIDADE": 7,
+        "REGISTRO": 8,
+        "FILIACAO": 9,
+        "LOCAL_DATA": 10,
+        "UF": 11
+    }
     def __init__(self, root_dir, transform=None):
         super().__init__()
         self.root_dir = root_dir
@@ -28,40 +41,62 @@ class DatasetID(Dataset):
         return len(self.image_paths)
 
     def __getitem__(self, index):
-        
         img_path = self.image_paths[index]
         label_path = img_path.replace("images", "labels").rsplit('.', 1)[0] + ".json"
 
         try:
             image = Image.open(img_path).convert("RGB")
             
+            # Carrega JSON
             with open(label_path, 'r', encoding='utf-8') as f:
-                dados = json.load(f)
+                raw_data = json.load(f)
 
-            # width, height = image.size
+            boxes = []
+            labels = []
 
-            # for i in range(len(dados['annotations'])):
-            #     box = dados['annotations'][i]['box']
+            for ann in raw_data['annotations']:
+                x1, y1, x2, y2 = ann['box']
+                
+                if x2 <= x1 or y2 <= y1:
+                    continue
+                    
+                boxes.append([x1, y1, x2, y2])
+                
+                label_text = ann['label']
+                if label_text in self.CLASS_MAPPING:
+                    labels.append(self.CLASS_MAPPING[label_text])
+                else:
+                    print(f"[Aviso] Label desconhecida '{label_text}' em {img_path}")
+                    continue
 
-            #     dados['annotations'][i]['box'] = [
-            #         box[0] / width,
-            #         box[1] / height,
-            #         box[2] / width,
-            #         box[3] / height
-            #     ]
+            # Converte para Tensores do PyTorch
+            boxes_tensor = torch.as_tensor(boxes, dtype=torch.float32)
+            labels_tensor = torch.as_tensor(labels, dtype=torch.int64)
             
+            # Cria o dicionário target final
+            target = {}
+            target["boxes"] = boxes_tensor
+            target["labels"] = labels_tensor
+            
+            image_id = torch.tensor([index])
+            target["image_id"] = image_id
+            
+            if len(boxes) > 0:
+                area = (boxes_tensor[:, 3] - boxes_tensor[:, 1]) * (boxes_tensor[:, 2] - boxes_tensor[:, 0])
+                target["area"] = area
+                target["iscrowd"] = torch.zeros((len(boxes),), dtype=torch.int64)
+            else:
+                target["area"] = torch.as_tensor([], dtype=torch.float32)
+                target["iscrowd"] = torch.as_tensor([], dtype=torch.int64)
+
             if self.transform:
                 image = self.transform(image)
 
-            return image, dados
+            return image, target
 
-        except FileNotFoundError:
-            print(f"[Aviso] JSON não encontrado para: {img_path}")
-            return self.__getitem__((index + 1) % len(self))
-            
         except Exception as e:
             print(f"Erro ao carregar {img_path}: {e}")
-            raise e
+            return self.__getitem__((index + 1) % len(self))
 
 
 def test():
