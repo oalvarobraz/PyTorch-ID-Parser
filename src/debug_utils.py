@@ -36,7 +36,7 @@ def visualize_annotations(image_path, json_path, output_path):
 if __name__ == "__main__":
     IMG_NAME = "cnh_synth_000000"
     
-    BASE_DIR = "data/synthetic"
+    BASE_DIR = "data/synthetic/train"
     IMG_PATH = f"{BASE_DIR}/images/{IMG_NAME}.jpg"
     JSON_PATH = f"{BASE_DIR}/labels/{IMG_NAME}.json"
     OUT_PATH = f"{BASE_DIR}/debug_{IMG_NAME}.jpg"
