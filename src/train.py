@@ -75,7 +75,7 @@ def main():
     
     for epoch in range(EPOCHS):
         model.train()
-        epoch_loss = 0
+        train_loss_epoch = 0
         
         loop = tqdm(train_loader, desc=f"Epoch {epoch+1}/{EPOCHS}")
         
@@ -92,12 +92,25 @@ def main():
             losses.backward()
             optimizer.step()
             
-            epoch_loss += losses.item()
+            train_loss_epoch += losses.item()
             loop.set_postfix(loss=losses.item())
         
+        avg_train_loss = train_loss_epoch / len(train_loader)
+
+        val_loss_epoch = 0
+        with torch.no_grad():
+            for images, targets in val_loader:
+                images = list(image.to(device) for image in images)
+                targets = [{k: v.to(device) for k, v in t.items()} for t in targets]
+                
+                loss_dict = model(images, targets)
+                losses = sum(loss for loss in loss_dict.values())
+                val_loss_epoch += losses.item()
+        
+        avg_val_loss = val_loss_epoch / len(val_loader)
+
+        print(f"Epoch {epoch+1} -> Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}")
         lr_scheduler.step()
-        avg_loss = epoch_loss / len(train_loader)
-        print(f"Epoch {epoch+1} finalizada. Média Loss: {avg_loss:.4f}")
         
         if (epoch + 1) % 5 == 0 or (epoch + 1) == EPOCHS:
             os.makedirs("outputs", exist_ok=True)

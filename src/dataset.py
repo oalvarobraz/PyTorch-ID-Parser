@@ -16,9 +16,7 @@ class DatasetID(Dataset):
         "DATA_EMISSAO": 6,
         "VALIDADE": 7,
         "REGISTRO": 8,
-        "FILIACAO": 9,
-        "LOCAL_DATA": 10,
-        "UF": 11
+        "FILIACAO": 9
     }
     def __init__(self, root_dir, transform=None):
         super().__init__()

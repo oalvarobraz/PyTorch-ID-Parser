@@ -1,5 +1,5 @@
 model:
-  num_classes: 12
+  num_classes: 10
 
 train:
   batch_size: 4
