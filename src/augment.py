@@ -5,8 +5,9 @@ import json
 import glob
 import numpy as np
 
-# Pipeline de transformações ATUALIZADO (Sintaxe Albumentations mais nova)
+
 transform = A.Compose([
+    A.RandomRotate90(p=0.5),
     A.Perspective(scale=(0.05, 0.1), keep_size=True, p=0.5),
     A.SafeRotate(limit=5, p=0.8, border_mode=cv2.BORDER_CONSTANT, value=(255, 255, 255)),
 
@@ -108,8 +109,8 @@ def augment_data(input_dir, output_dir, num_aug_per_image=2):
             traceback.print_exc()
 
 if __name__ == "__main__":
-    INPUT = "data/synthetic/val"
-    OUTPUT = "data/processed/val"
+    INPUT = "data/synthetic/train"
+    OUTPUT = "data/processed/train"
     
     print(f"Iniciando Augmentation...")
     augment_data(INPUT, OUTPUT, num_aug_per_image=3)

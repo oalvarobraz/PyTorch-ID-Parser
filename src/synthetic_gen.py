@@ -44,8 +44,6 @@ class CNHGenerator:
             (620, 312, 18, fake.date_this_decade().strftime("%d/%m/%Y"), "VALIDADE"),
 
             (635, 422, 18, f"{random.randint(10000000000, 99999999999)}", "REGISTRO"),
-
-            (450, 535, 16, f"{fake.name().upper()}\n\n{fake.name().upper()}", "FILIACAO")
         ]
 
         for x, y, font_size, text, label in fields:
@@ -68,9 +66,41 @@ class CNHGenerator:
                 "label": label
             })
 
-        # Salva Imagem e JSON
-        file_name = f"cnh_synth_{index:06d}"
+        filiacao_x = 450
+        filiacao_y_pai = 535
+        font_filiacao = ImageFont.truetype(self.font_path, 16)
         
+        pai = fake.name().upper()
+        mae = fake.name().upper()
+        
+        draw.text((filiacao_x, filiacao_y_pai), pai, fill="black", font=font_filiacao)
+        box_pai = list(draw.textbbox((filiacao_x, filiacao_y_pai), pai, font=font_filiacao))
+        
+        gap = random.randint(40, 55)
+        filiacao_y_mae = filiacao_y_pai + gap
+        draw.text((filiacao_x, filiacao_y_mae), mae, fill="black", font=font_filiacao)
+        box_mae = list(draw.textbbox((filiacao_x, filiacao_y_mae), mae, font=font_filiacao))
+        
+        x1 = min(box_pai[0], box_mae[0])
+        y1 = box_pai[1]
+        x2 = max(box_pai[2], box_mae[2])
+        y2 = box_mae[3]
+        
+        box_final = [x1, y1, x2, y2]
+        
+        padding = 5
+        box_final[0] = max(0, box_final[0] - padding)
+        box_final[1] = max(0, box_final[1] - padding)
+        box_final[2] = min(self.width, box_final[2] + padding)
+        box_final[3] = min(self.height, box_final[3] + padding)
+        
+        annotations.append({
+            "text": f"{pai}\n{mae}", 
+            "box": box_final, 
+            "label": "FILIACAO"
+        })
+
+        file_name = f"cnh_synth_{index:06d}"
         image_path = os.path.join(self.output_dir, "images", f"{file_name}.jpg")
         image.save(image_path)
 
