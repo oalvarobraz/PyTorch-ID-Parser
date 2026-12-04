@@ -36,7 +36,7 @@ pytorch-id-parser/
 │   ├── dataset.py         # PyTorch Dataset Class
 │   ├── train.py           # Training Loop
 │   ├── predict.py         # Detection Visualization
-│   ├── ocr_pipeline.py    # Final Pipeline (Detection + OCR)
+│   ├── orc_pipeline.py    # Final Pipeline (Detection + OCR)
 │   └── debug_utils.py     # Debugging utilities
 │
 └── README.md           # This file
@@ -131,7 +131,7 @@ pytorch-id-parser/
 ### 🔹 1. Installation
 
 ```bash
-git clone [https://github.com/oalvarobraz/PyTorch-ID-Parser.git](https://github.com/oalvarobraz/PyTorch-ID-Parser.git)
+git clone https://github.com/oalvarobraz/PyTorch-ID-Parser.git
 cd PyTorch-ID-Parser
 
 pip install -r requirements.txt
