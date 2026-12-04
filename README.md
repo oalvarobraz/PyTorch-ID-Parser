@@ -1,13 +1,13 @@
-# 🇧🇷 PyTorch ID Parser: Extração de Dados de CNH Brasileira
+# 🇧🇷 PyTorch ID Parser: Data Extraction from Brazilian Driver's Licenses (CNH)
 
-> **Status:** Concluído ✅  
-> **Modelo:** Faster R-CNN (ResNet50)  
-> **Dataset:** 100% Sintético (Dados Falsos)  
+> **Status:** Completed ✅  
+> **Model:** Faster R-CNN (ResNet50)  
+> **Dataset:** 100% Synthetic (Fake Data)  
 > **OCR:** EasyOCR (PT-BR)
 
-Este projeto é um **pipeline completo de Visão Computacional** para extração de dados de **Carteiras Nacionais de Habilitação (CNH) brasileiras**. O sistema utiliza **Deep Learning (Faster R-CNN)** treinado inteiramente com **dados sintéticos** para detectar campos, seguido de filtros geométricos e OCR para leitura textual.
+This project is a **complete Computer Vision pipeline** for extracting data from **Brazilian National Driver's Licenses (CNH - Carteira Nacional de Habilitação)**. The system uses **Deep Learning (Faster R-CNN)** trained entirely on **synthetic data** to detect fields, followed by geometric filters and OCR for text reading.
 
-O grande diferencial é a **geração de dados sintéticos**, eliminando a necessidade de anotar dados reais sensíveis (LGPD/Privacy), permitindo criar milhares de CNHs falsas com variações de fundo, fontes e posições para treinamento robusto.
+The key differentiator is the **synthetic data generation**, which eliminates the need to annotate sensitive real data (LGPD/Privacy) and makes it possible to create thousands of fake CNHs with variations in background, fonts and positions for robust training.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
@@ -16,119 +16,119 @@ O grande diferencial é a **geração de dados sintéticos**, eliminando a neces
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## 🗂️ Project Structure
 
 ```text
 pytorch-id-parser/
 │
-├── assets/              # Templates e Fontes
+├── assets/              # Templates and Fonts
 │
 ├── configs/
-│   └── config.yaml  # Configurações de treinamento
+│   └── config.yaml  # Training settings
 │
-├── data/                # (GitIgnored) Dados gerados
+├── data/                # (GitIgnored) Generated data
 │
-├── notebooks/           # Análises exploratórias
+├── notebooks/           # Exploratory analyses
 │
 ├── src/
-│   ├── synthetic_gen.py   # Gerador de CNHs falsas
-│   ├── augment.py         # Pipeline de Augmentation (Albumentations)
+│   ├── synthetic_gen.py   # Fake CNH generator
+│   ├── augment.py         # Augmentation pipeline (Albumentations)
 │   ├── dataset.py         # PyTorch Dataset Class
-│   ├── train.py           # Loop de Treinamento
-│   ├── predict.py         # Visualização de Detecção
-│   ├── ocr_pipeline.py    # Pipeline Final (Detecção + OCR)
-│   └── debug_utils.py     # Utilitários de debugging
+│   ├── train.py           # Training Loop
+│   ├── predict.py         # Detection Visualization
+│   ├── ocr_pipeline.py    # Final Pipeline (Detection + OCR)
+│   └── debug_utils.py     # Debugging utilities
 │
-└── README.md           # Este arquivo
+└── README.md           # This file
 ```
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Technologies Used
 
 ### 🔹 Deep Learning
 
-- **PyTorch:** Framework de Deep Learning
-- **Torchvision:** Faster R-CNN (ResNet50) pré-treinado
-- **Object Detection:** Localização de campos (Nome, CPF, RG, etc.)
+- **PyTorch:** Deep Learning framework
+- **Torchvision:** Pre-trained Faster R-CNN (ResNet50)
+- **Object Detection:** Field localization (Name, CPF, RG, etc.)
 
-### 🔹 Dados Sintéticos
+### 🔹 Synthetic Data
 
-- **Pillow (PIL):** Geração de CNHs falsas
-- **Albumentations:** Pipeline de augmentation avançado
-- **Variações:** Fundos, fontes, posições, rotações
+- **Pillow (PIL):** Fake CNH generation
+- **Albumentations:** Advanced augmentation pipeline
+- **Variations:** Backgrounds, fonts, positions, rotations
 
 ### 🔹 OCR
 
-- **EasyOCR:** Reconhecimento ótico de caracteres (PT-BR)
-- **Pós-processamento:** Regex para validação de CPF, RG, etc.
+- **EasyOCR:** Optical character recognition (PT-BR)
+- **Post-processing:** Regex for validating CPF, RG, etc.
 
-### 🔹 Processamento Geométrico
+### 🔹 Geometric Processing
 
-- **NumPy:** Cálculos de bounding boxes
-- **Aspect Ratio Filtering:** Diferenciação de campos
-- **NMS (Non-Maximum Suppression):** Remoção de duplicatas
-
----
-
-## 🚀 Funcionalidades
-
-### 🔹 1. Geração de Dados Sintéticos
-
-**Motor de Geração:**
-- Cria CNHs falsas pixel-perfect
-- Variações de nomes, CPFs, RGs (aleatórios)
-- Múltiplas fontes e tamanhos
-- Posições ligeiramente variadas
-- Fundos texturizados
-
-**Vantagens:**
-- ✅ Nenhum dado real exposto
-- ✅ Controle total sobre variações
-- ✅ Anotações geradas automaticamente
-- ✅ Escalável para milhões de exemplos
+- **NumPy:** Bounding box calculations
+- **Aspect Ratio Filtering:** Field differentiation
+- **NMS (Non-Maximum Suppression):** Duplicate removal
 
 ---
 
-### 🔹 2. Detecção de Objetos (Faster R-CNN)
+## 🚀 Features
 
-**Arquitetura:**
-- **Backbone:** ResNet50 pré-treinado (COCO)
+### 🔹 1. Synthetic Data Generation
+
+**Generation Engine:**
+- Creates pixel-perfect fake CNHs
+- Variations of names, CPFs, RGs (random)
+- Multiple fonts and sizes
+- Slightly varied positions
+- Textured backgrounds
+
+**Advantages:**
+- ✅ No real data exposed
+- ✅ Full control over variations
+- ✅ Automatically generated annotations
+- ✅ Scalable to millions of examples
+
+---
+
+### 🔹 2. Object Detection (Faster R-CNN)
+
+**Architecture:**
+- **Backbone:** Pre-trained ResNet50 (COCO)
 - **RPN:** Region Proposal Network
-- **ROI Heads:** Classificação e refinamento de boxes
+- **ROI Heads:** Box classification and refinement
 
-**Convergência Rápida:**
-- 📊 ~5 épocas para convergência
-- ✅ Dados sintéticos de alta qualidade
-
----
-
-
-## 🧠 Desafios Técnicos Superados
-
-### 🔹 1. Box da Filiação
-
-**Problema:** O campo "Filiação" possui duas linhas (Pai e Mãe) que variam de tamanho independentemente. Uma box fixa cortava nomes longos. 
-**Solução:** Implementação de lógica matemática que detecta a extensão da linha superior e inferior e cria uma Bounding Box que engloba a união geométrica de ambas.
+**Fast Convergence:**
+- 📊 ~5 epochs to converge
+- ✅ High-quality synthetic data
 
 ---
 
-### 🔹 2. Invariância à Rotação
 
-**Problema:** Documentos digitalizados podem estar na vertical ou horizontal.
-**Solução:** Pipeline de Augmentation incluindo RandomRotate90, forçando o modelo a aprender as features do documento independentemente da orientação.
+## 🧠 Technical Challenges Overcome
+
+### 🔹 1. Parentage ("Filiação") Box
+
+**Problem:** The "Filiação" (parentage) field has two lines (Father and Mother) whose lengths vary independently. A fixed box cut off long names. 
+**Solution:** Implemented mathematical logic that detects the extent of the upper and lower lines and creates a Bounding Box covering the geometric union of both.
 
 ---
 
-### 🔹 3. Filtros de Geometria
+### 🔹 2. Rotation Invariance
 
-**Problema:** Tarjas laterais e elementos gráficos eram confundidos com campos de texto. 
-**Solução:** Aplicação de Aspect Ratio Filtering. Campos de texto legítimos possuem uma proporção Largura/Altura específica. O sistema descarta automaticamente detecções que fogem dessa geometria (ex: caixas verticais em campos que deveriam ser horizontais).
+**Problem:** Scanned documents may be in portrait or landscape orientation.
+**Solution:** An Augmentation pipeline including RandomRotate90, forcing the model to learn the document's features regardless of orientation.
+
 ---
 
-## ⚙️ Como Executar
+### 🔹 3. Geometry Filters
 
-### 🔹 1. Instalação
+**Problem:** Side stripes and graphic elements were being mistaken for text fields. 
+**Solution:** Applied Aspect Ratio Filtering. Legitimate text fields have a specific Width/Height ratio. The system automatically discards detections that deviate from this geometry (e.g., vertical boxes on fields that should be horizontal).
+---
+
+## ⚙️ How to Run
+
+### 🔹 1. Installation
 
 ```bash
 git clone [https://github.com/oalvarobraz/PyTorch-ID-Parser.git](https://github.com/oalvarobraz/PyTorch-ID-Parser.git)
@@ -137,37 +137,37 @@ cd PyTorch-ID-Parser
 pip install -r requirements.txt
 ```
 
-### 🔹 2. Gerar Dataset Sintético
+### 🔹 2. Generate the Synthetic Dataset
 
-O script gera CNHs falsas e anotações (JSON):
+The script generates fake CNHs and annotations (JSON):
 
 ```bash
 python src/synthetic_gen.py
 ```
 
-**Aplica augmentations:**
+**Apply augmentations:**
 
 ```bash
-# Distorções, ruídos e rotações
+# Distortions, noise and rotations
 python src/augment.py
 ```
 
-### 🔹 3. Treinar o Modelo
+### 🔹 3. Train the Model
 
-Treina a Faster R-CNN (~5 épocas para convergência):
+Trains the Faster R-CNN (~5 epochs to converge):
 
 ```bash
 python src/train.py
 ```
 
-**Por que converge rápido:**
-- ✅ Dados sintéticos de alta qualidade
-- ✅ Anotações perfeitas (sem ruído)
-- ✅ Variações controladas
+**Why it converges quickly:**
+- ✅ High-quality synthetic data
+- ✅ Perfect annotations (no noise)
+- ✅ Controlled variations
 
-### 🔹 4. Extração de Dados (Inferência)
+### 🔹 4. Data Extraction (Inference)
 
-Pipeline completo: Detecção + OCR
+Complete pipeline: Detection + OCR
 
 ```bash
 python src/orc_pipeline.py
@@ -184,97 +184,97 @@ python src/orc_pipeline.py
 }
 ```
 
-**Visualizar detecções:**
+**Visualize detections:**
 
 ```bash
 python src/predict.py
 ```
 
 
-## 🚀 Roadmap: Próximos Passos
+## 🚀 Roadmap: Next Steps
 
-### 🔹 1. Suporte a Múltiplos Documentos
+### 🔹 1. Support for Multiple Documents
 
-- [ ] RG (Carteira de Identidade)
-- [ ] Passaporte
-- [ ] Título de Eleitor
+- [ ] RG (Identity Card)
+- [ ] Passport
+- [ ] Voter ID Card (Título de Eleitor)
 
-### 🔹 2. Melhorias no OCR
+### 🔹 2. OCR Improvements
 
-- [ ] Pós-processamento com Regex robusto
-- [ ] Validação de dígitos verificadores (CPF)
-- [ ] Correção ortográfica para nomes
+- [ ] Robust Regex post-processing
+- [ ] Check-digit validation (CPF)
+- [ ] Spelling correction for names
 
-### 🔹 3. Deploy
+### 🔹 3. Deployment
 
-- [ ] API REST com FastAPI
-- [ ] Interface web para upload
-- [ ] Containerização com Docker
+- [ ] REST API with FastAPI
+- [ ] Web interface for uploads
+- [ ] Containerization with Docker
 
 ### 🔹 4. Performance
 
-- [ ] Quantização do modelo (INT8)
+- [ ] Model quantization (INT8)
 - [ ] ONNX export
-- [ ] Inferência em edge devices
+- [ ] Inference on edge devices
 
 ---
 
-## ✅ Principais Aprendizados
+## ✅ Key Takeaways
 
-- **Dados Sintéticos:** Solução elegante para problemas de privacidade
-- **Faster R-CNN:** Excelente para object detection em documentos
-- **Aspect Ratio Filtering:** Crucial para eliminar falsos positivos
-- **Albumentations:** Augmentation severo melhora generalização
-- **Convergência Rápida:** Dados sintéticos de qualidade aceleraram treino
-- **Filiação Dinâmica:** Lógica customizada para boxes variáveis
-
----
-
-## 🎯 Conclusão
-
-O **PyTorch ID Parser** demonstra com sucesso a aplicação de **Deep Learning** para extração de dados de documentos, utilizando **dados 100% sintéticos** para contornar questões de privacidade.
-
-**Conquistas:**
-- ✅ Pipeline completo: Geração → Treino → Inferência → OCR
-- ✅ Nenhum dado real utilizado (LGPD-compliant)
-- ✅ Robustez a rotações e distorções
-- ✅ Filtros geométricos reduzem falsos positivos
-
-**Aplicações Práticas:**
-- 🏦 Onboarding digital (bancos, fintechs)
-- 🏥 Cadastro de pacientes (hospitais)
-- 🚗 Locadoras de veículos
-- 📱 Apps de verificação de identidade
-
-Este projeto serve como **estudo de caso** sobre Document AI e demonstra competências em **Computer Vision, Object Detection e Privacy-Preserving ML**.
+- **Synthetic Data:** An elegant solution to privacy problems
+- **Faster R-CNN:** Excellent for object detection in documents
+- **Aspect Ratio Filtering:** Crucial for eliminating false positives
+- **Albumentations:** Heavy augmentation improves generalization
+- **Fast Convergence:** High-quality synthetic data sped up training
+- **Dynamic Parentage Field:** Custom logic for variable-size boxes
 
 ---
 
-## 📌 Autor
+## 🎯 Conclusion
+
+**PyTorch ID Parser** successfully demonstrates the application of **Deep Learning** to document data extraction, using **100% synthetic data** to work around privacy concerns.
+
+**Achievements:**
+- ✅ Complete pipeline: Generation → Training → Inference → OCR
+- ✅ No real data used (LGPD-compliant)
+- ✅ Robustness to rotations and distortions
+- ✅ Geometric filters reduce false positives
+
+**Practical Applications:**
+- 🏦 Digital onboarding (banks, fintechs)
+- 🏥 Patient registration (hospitals)
+- 🚗 Car rental companies
+- 📱 Identity verification apps
+
+This project serves as a **case study** in Document AI and demonstrates skills in **Computer Vision, Object Detection and Privacy-Preserving ML**.
+
+---
+
+## 📌 Author
 
 **Álvaro Braz**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alvaro-braz-cunha)
 
-Projeto desenvolvido para fins de **estudo, pesquisa e portfólio profissional em Computer Vision e Document AI**.
+Project developed for **study, research and professional portfolio purposes in Computer Vision and Document AI**.
 
 ---
 
-## 🙏 Agradecimentos
+## 🙏 Acknowledgments
 
-- **PyTorch & Torchvision:** Framework excepcional de Deep Learning
-- **EasyOCR:** Biblioteca robusta de OCR open-source
-- **Albumentations:** Pipeline de augmentation de última geração
-- **Faker:** Geração de dados sintéticos realistas
+- **PyTorch & Torchvision:** An exceptional Deep Learning framework
+- **EasyOCR:** A robust open-source OCR library
+- **Albumentations:** A state-of-the-art augmentation pipeline
+- **Faker:** Realistic synthetic data generation
 
 ---
 
-## ⚠️ Aviso Legal
+## ⚠️ Legal Notice
 
-Este projeto utiliza **dados 100% sintéticos** (CNHs falsas geradas programaticamente). Nenhum documento real foi usado.
+This project uses **100% synthetic data** (fake CNHs generated programmatically). No real documents were used.
 
-**Uso Responsável:**
-- 🔒 Respeite a LGPD e leis de privacidade
-- ✅ Use apenas para fins educacionais/pesquisa
-- ❌ Não utilize para fraude ou fins ilegais
-- 📋 Sempre obtenha consentimento para processar documentos reais
+**Responsible Use:**
+- 🔒 Respect the LGPD (Brazil's General Data Protection Law) and privacy laws
+- ✅ Use only for educational/research purposes
+- ❌ Do not use for fraud or illegal purposes
+- 📋 Always obtain consent before processing real documents
